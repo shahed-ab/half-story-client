@@ -1,36 +1,110 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Half Story — Web
+
+The frontend for **Half Story**, an anonymous 1-on-1 real-time chat app where strangers are paired instantly for ephemeral conversations. No sign-up, no usernames, and no stored message history.
+
+## Highlights
+
+- **Zero-friction flow:** Land, click **Start Chatting**, and immediately enter the matchmaking queue.
+- **Complete real-time state machine:** Handles `waiting`, `chatting`, and `ended` states with clean teardown on `Cancel`, `Leave`, `Next stranger`, and unmount.
+- **Live typing indicators:** Debounced `typing` events (`true` on input, `false` after 1.5s idle, empty input, send, `next`, `leave`, or `partner_left`).
+- **Responsive, design-faithful UI:** Warm editorial palette (cream canvas, deep indigo, coral accents), `Lora` display serif paired with `Geist`, mobile-safe `h-dvh` chat layout, and a centered desktop chat column (`max-w-[740px]`).
+- **Thin socket abstraction:** `lib/socket.ts` isolates `socket.io-client` behind a minimal `AppSocket` interface (`on`, `emit`, `disconnect`).
+
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router, Turbopack)
+- **UI:** React 19, TypeScript, Tailwind CSS v4
+- **Real-time:** `socket.io-client` v4
+- **Typography:** `next/font/google` (`Lora`, `Geist`, `Geist Mono`)
+
+## Project Structure
+
+```text
+.
+├── app/
+│   ├── layout.tsx        # Root layout, Geist fonts, metadata
+│   ├── globals.css       # Tailwind CSS v4 entry
+│   ├── page.tsx          # Landing page (/)
+│   └── chat/
+│       └── page.tsx      # Real-time chat experience (/chat)
+├── lib/
+│   └── socket.ts         # Socket.IO client wrapper (createSocket)
+├── next.config.ts
+├── tsconfig.json
+└── package.json
+```
+
+## Socket Events
+
+Communicates with the companion Half Story Socket.IO backend via `NEXT_PUBLIC_SOCKET_URL`:
+
+| Direction | Event | Payload | Purpose |
+| :--- | :--- | :--- | :--- |
+| Emit | `find_partner` | — | Enter the matchmaking queue on mount |
+| Emit | `message` | `string` | Send a trimmed text message to the matched partner |
+| Emit | `typing` | `boolean` | Broadcast typing state (`true`/`false`) |
+| Emit | `next` | — | Leave current chat and immediately search for a new partner |
+| Emit | `leave` | — | Exit queue or active chat room |
+| Listen | `waiting` | — | Switch UI to the waiting screen |
+| Listen | `matched` | — | Clear previous transcript and enter active chat |
+| Listen | `message` | `string` | Append incoming message bubble and auto-scroll |
+| Listen | `partner_typing` | `boolean` | Toggle the "Stranger is typing..." indicator |
+| Listen | `partner_left` | — | Dim transcript, disable composer, show ended card |
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Node.js 20+
+- Running instance of the Half Story backend server (defaults to `http://localhost:4000`)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Install dependencies:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   ```bash
+   npm install
+   ```
 
-## Learn More
+2. Create `.env.local`:
 
-To learn more about Next.js, take a look at the following resources:
+   ```env
+   NEXT_PUBLIC_SOCKET_URL=http://localhost:4000
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. Start the development server:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   ```bash
+   npm run dev
+   ```
 
-## Deploy on Vercel
+4. Open `http://localhost:3000` in **two browser tabs** to test real-time pairing, typing indicators, messaging, and disconnect handling.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Scripts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Start Next.js development server with Turbopack |
+| `npm run build` | Build production bundle (fetches Google Fonts via `next/font`) |
+| `npm start` | Serve the production build |
+| `npm run lint` | Run ESLint |
+
+## Deployment (Vercel)
+
+1. Import this repository into Vercel.
+2. Add the environment variable:
+
+   ```env
+   NEXT_PUBLIC_SOCKET_URL=https://<your-backend-url>
+   ```
+
+3. Deploy. Make sure your backend's `CORS_ORIGIN` includes the deployed Vercel URL.
+
+> **Note:** The backend must be hosted on a platform that supports persistent WebSockets and a long-running Node.js process (e.g. Railway, Render, or Fly.io) rather than serverless functions.
+
+## Future Improvements
+
+- Show subtle connection / reconnecting status banners when the socket drops.
+- Optional conversation starters or collaborative story prompts.
+- Accessibility polish (keyboard shortcuts, live-region announcements for new messages).
+- End-to-end tests covering two-client pairing and disconnect flows.
