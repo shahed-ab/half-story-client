@@ -43,7 +43,7 @@ export default function Home() {
 
         {/* Headline */}
         <h1
-          className={`${lora.className} mb-5 max-w-[330px] text-[38px] font-bold leading-[1.13] tracking-[-0.02em] text-[#1C1926] sm:max-w-[600px] sm:text-[50px]`}
+          className={`${lora.className} mb-5 max-w-[330px] text-[38px] font-bold leading-[1.13] tracking-[-0.02em] text-[#1C1926] sm:max-w-[640px] sm:text-[50px]`}
         >
           Talk to a stranger. Make something together.
         </h1>

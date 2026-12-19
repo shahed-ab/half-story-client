@@ -153,7 +153,7 @@ export default function ChatPage() {
           </div>
 
           <h1
-            className={`${lora.className} text-[28px] font-bold tracking-[-0.02em] text-[#1C1926] sm:text-[32px]`}
+            className={`${lora.className} text-[26px] font-bold tracking-[-0.02em] text-[#1C1926] sm:text-[32px]`}
           >
             Looking for a stranger...
           </h1>
@@ -175,10 +175,10 @@ export default function ChatPage() {
   return (
     <div className="flex h-dvh flex-col bg-[#FBF7F0] font-sans text-[#1C1926]">
       <header className="border-b border-[#EAE4D9] bg-[#FBF7F0]">
-        <div className="mx-auto flex w-full max-w-[740px] items-center justify-between px-4 py-3.5 sm:px-6">
+        <div className="mx-auto flex w-full max-w-[760px] items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
           <div className="flex items-center gap-2.5">
             <span
-              className={`h-2.5 w-2.5 rounded-full ${
+              className={`h-2.5 w-2.5 shrink-0 rounded-full ${
                 isEnded ? "bg-[#C2BEB6]" : "bg-[#2E9E5B]"
               }`}
               aria-hidden="true"
@@ -192,12 +192,12 @@ export default function ChatPage() {
             </span>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex shrink-0 items-center gap-3.5 sm:gap-4">
             {!isEnded && (
               <button
                 type="button"
                 onClick={handleNext}
-                className="rounded-full bg-[#F1ECE3] px-4 py-1.5 text-[13.5px] font-medium text-[#1C1926] transition-colors hover:bg-[#E7E1D5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E359B]"
+                className="whitespace-nowrap rounded-full bg-[#F1ECE3] px-3.5 py-1.5 text-[13.5px] font-medium text-[#1C1926] transition-colors hover:bg-[#E7E1D5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E359B] sm:px-4"
               >
                 Next stranger
               </button>
@@ -205,7 +205,7 @@ export default function ChatPage() {
             <button
               type="button"
               onClick={handleLeave}
-              className="text-[14px] font-medium text-[#555562] transition-colors hover:text-[#1C1926] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E359B]"
+              className="whitespace-nowrap text-[14px] font-medium text-[#555562] transition-colors hover:text-[#1C1926] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E359B]"
             >
               Leave
             </button>
@@ -219,7 +219,7 @@ export default function ChatPage() {
             isEnded ? "pointer-events-none select-none opacity-45" : ""
           }`}
         >
-          <div className="mx-auto flex w-full max-w-[740px] flex-col gap-3.5 sm:gap-4">
+          <div className="mx-auto flex w-full max-w-[760px] flex-col gap-3.5 sm:gap-4">
             <div className="flex justify-center pb-1">
               <span className="rounded-full bg-[#EFEBE3] px-4 py-1.5 text-[13px] font-medium text-[#555562]">
                 You&apos;re now chatting with a stranger. Say hi!
@@ -255,7 +255,7 @@ export default function ChatPage() {
         </main>
 
         {isEnded && (
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center px-4 pb-10 sm:pb-28">
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center px-4 pb-8 sm:pb-24">
             <div className="pointer-events-auto w-full max-w-[380px] rounded-[24px] border border-[#ECE7DD] bg-white px-7 py-8 text-center shadow-[0_14px_38px_rgba(28,25,38,0.08)]">
               <h2
                 className={`${lora.className} text-[23px] font-bold tracking-[-0.02em] text-[#1C1926] sm:text-[24px]`}
@@ -290,7 +290,7 @@ export default function ChatPage() {
       >
         <form
           onSubmit={handleSend}
-          className="mx-auto flex w-full max-w-[740px] items-center gap-2 rounded-full border border-[#E5DFD4] bg-white py-1.5 pl-5 pr-1.5 shadow-[0_4px_16px_rgba(28,25,38,0.05)] focus-within:border-[#CBC3B4]"
+          className="mx-auto flex w-full max-w-[760px] items-center gap-2 rounded-full border border-[#E5DFD4] bg-white py-1.5 pl-5 pr-1.5 shadow-[0_4px_16px_rgba(28,25,38,0.05)] focus-within:border-[#CBC3B4]"
         >
           <input
             type="text"
@@ -305,7 +305,7 @@ export default function ChatPage() {
             type="submit"
             disabled={isEnded || draft.trim().length === 0}
             aria-label="Send message"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FF7058] text-[#1C1926] transition-colors hover:bg-[#F56148] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E359B]"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FF7058] text-[#1C1926] transition-colors hover:bg-[#F56148] disabled:cursor-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E359B]"
           >
             <svg
               width="18"
