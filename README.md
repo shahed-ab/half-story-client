@@ -1,6 +1,8 @@
 # Half Story — Web
 
 The frontend for **Half Story**, an anonymous 1-on-1 real-time chat app where strangers are paired instantly for ephemeral conversations. No sign-up, no usernames, and no stored message history.
+<img width="1911" height="993" alt="Screenshot 2026-12-20 125709" src="https://github.com/user-attachments/assets/72a567ee-30b4-41c4-852a-0e31d0704da5" />
+<img width="1755" height="976" alt="Screenshot 2026-12-20 125822" src="https://github.com/user-attachments/assets/d52e8371-1804-49c1-9712-8f8b49933b3b" />
 
 ## Highlights
 
